@@ -5,4 +5,4 @@
 
 <p align="center"><a href="https://luckymaomi.github.io/always-pass/">打开网页</a></p>
 
-<p align="center">逢考必过。</p>
+<p align="center">逢考必过</p>
