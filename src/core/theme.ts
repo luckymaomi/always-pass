@@ -2,7 +2,7 @@ import { readStorage, writeStorage } from "./storage";
 
 export type Theme = "light" | "dark";
 
-export const THEME_STORAGE_KEY = "777plus-theme";
+export const THEME_STORAGE_KEY = "always-pass-theme";
 
 const themeColors: Record<Theme, string> = {
   light: "#ffffff",

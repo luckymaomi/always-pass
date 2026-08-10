@@ -1,4 +1,4 @@
-# 777plus Agent 工作规约
+# always-pass Agent 工作规约
 
 本文件是本仓库的最高工作约束。产品事实与范围看 `spec.md`。
 
@@ -29,7 +29,7 @@
 
 - 项目级 skill 放在 `.agents/skills/`。
 - 任务命中 skill 的 `description` 时，必须先读取对应 `SKILL.md` 再行动。
-- 修改实现、测试、事实文档或运行配置时使用 `.agents/skills/777plus-dev/SKILL.md`。
+- 修改实现、测试、事实文档或运行配置时使用 `.agents/skills/always-pass-dev/SKILL.md`。
 - 业务专属 skill 只在真实业务需要时新增，不把临时任务或产品事实硬编码进通用 skill。
 
 ## 工程规则

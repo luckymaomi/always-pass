@@ -222,15 +222,15 @@ export class App {
   }
 
   private maybeOpenGuide(): void {
-    if (this.route.module !== "focus" || this.route.itemId || readStorage("777plus-guide-dismissed") === "1") return;
+    if (this.route.module !== "focus" || this.route.itemId || readStorage("always-pass-guide-dismissed") === "1") return;
     const dialog = document.getElementById("studyGuide") as HTMLDialogElement | null;
     requestAnimationFrame(() => dialog?.showModal());
   }
 
   private closeGuide(dialog: HTMLDialogElement | null): void {
     const remember = document.getElementById("guideRemember") as HTMLInputElement | null;
-    if (remember?.checked) writeStorage("777plus-guide-dismissed", "1");
-    else removeStorage("777plus-guide-dismissed");
+    if (remember?.checked) writeStorage("always-pass-guide-dismissed", "1");
+    else removeStorage("always-pass-guide-dismissed");
     dialog?.close();
   }
 
@@ -266,7 +266,7 @@ export class App {
     document.querySelectorAll<HTMLElement>("[data-module-link]").forEach((link) => {
       link.classList.toggle("is-active", link.dataset.moduleLink === this.route.module);
     });
-    document.title = `${moduleNames[this.route.module]} · 777plus`;
+    document.title = `${moduleNames[this.route.module]} · always-pass`;
   }
 
   private findMaterial(id?: string): Material {

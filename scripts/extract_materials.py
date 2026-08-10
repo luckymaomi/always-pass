@@ -80,7 +80,7 @@ def extract_word(path: Path) -> str:
     temporary_directory: tempfile.TemporaryDirectory[str] | None = None
     try:
         if path.suffix.lower() == ".doc":
-            temporary_directory = tempfile.TemporaryDirectory(prefix="777plus-word-")
+            temporary_directory = tempfile.TemporaryDirectory(prefix="always-pass-word-")
             source = Path(temporary_directory.name) / f"{path.stem}.docx"
             subprocess.run(
                 [

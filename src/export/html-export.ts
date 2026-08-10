@@ -132,7 +132,7 @@ export async function buildSelfContainedAppHtml(data: AppData): Promise<string> 
 function exportFileName(): string {
   const now = new Date();
   const localDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-  return `777plus-完整离线版-${localDate}.html`;
+  return `always-pass-完整离线版-${localDate}.html`;
 }
 
 export async function downloadOfflineHtml(data: AppData): Promise<void> {

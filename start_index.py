@@ -23,7 +23,7 @@ class LocalServer(socketserver.ThreadingTCPServer):
 
 def build_dist(project_root: Path) -> None:
     npm_command = "npm.cmd" if os.name == "nt" else "npm"
-    print("[777plus] Building the local site...")
+    print("[always-pass] Building the local site...")
     subprocess.run([npm_command, "run", "build"], cwd=project_root, check=True)
 
 
@@ -99,7 +99,7 @@ def open_private_browser(url: str) -> None:
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
-            print(f"[777plus] Opened a private browser window: {url}")
+            print(f"[always-pass] Opened a private browser window: {url}")
             return
         except OSError as error:
             last_error = error
@@ -117,7 +117,7 @@ def create_server(directory: Path, preferred_port: int) -> tuple[LocalServer, in
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build and serve 777plus locally.")
+    parser = argparse.ArgumentParser(description="Build and serve always-pass locally.")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="Preferred local HTTP port.")
     parser.add_argument("--no-build", action="store_true", help="Skip npm build.")
     parser.add_argument("--no-open", action="store_true", help="Do not open a browser.")
@@ -132,34 +132,34 @@ def main() -> int:
 
     if args.check:
         if not (project_root / "package.json").is_file():
-            print("[777plus] package.json not found.", file=sys.stderr)
+            print("[always-pass] package.json not found.", file=sys.stderr)
             return 1
-        print("[777plus] start_index.py check passed.")
+        print("[always-pass] start_index.py check passed.")
         return 0
 
     try:
         if not args.no_build:
             build_dist(project_root)
         if not dist_dir.is_dir():
-            print("[777plus] dist directory not found. Run without --no-build first.", file=sys.stderr)
+            print("[always-pass] dist directory not found. Run without --no-build first.", file=sys.stderr)
             return 1
         server, port = create_server(dist_dir, args.port)
         url = f"http://localhost:{port}/"
         if not args.no_open:
             open_private_browser(url)
-        print(f"[777plus] Serving {dist_dir} at {url}")
+        print(f"[always-pass] Serving {dist_dir} at {url}")
         try:
             server.serve_forever()
         except KeyboardInterrupt:
-            print("\n[777plus] Server stopped.")
+            print("\n[always-pass] Server stopped.")
         finally:
             server.server_close()
         return 0
     except subprocess.CalledProcessError as error:
-        print(f"[777plus] Build failed: {error}", file=sys.stderr)
+        print(f"[always-pass] Build failed: {error}", file=sys.stderr)
         return error.returncode or 1
     except OSError as error:
-        print(f"[777plus] Failed to start: {error}", file=sys.stderr)
+        print(f"[always-pass] Failed to start: {error}", file=sys.stderr)
         return 1
 
 
